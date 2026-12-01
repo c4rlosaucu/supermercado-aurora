@@ -97,4 +97,3 @@ Regla de arquitectura: la interfaz (`pages/`) y la IA (`ai/`) solo llaman funcio
 ## Seguridad y privacidad
 
 - No se publican claves, contraseñas ni datos personales reales.
-- Las recomendaciones de la IA requieren validación humana.
