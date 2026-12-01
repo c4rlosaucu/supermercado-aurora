@@ -1,0 +1,21 @@
+# Secretos y configuración local
+.env
+.streamlit/secrets.toml
+
+# Base de datos generada (se crea con python db/seed.py)
+*.db
+*.sqlite
+*.sqlite3
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# Sistema operativo y editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
