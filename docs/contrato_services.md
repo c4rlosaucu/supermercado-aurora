@@ -40,8 +40,15 @@ Funciones que usan la interfaz (`pages/`) y la IA (`ai/`). Las funciones ya son 
 | `ventas_por_sucursal` | `desde`, `hasta` | `[{sucursal_id, sucursal, ventas, ingresos}]`, de mayor a menor ingreso. Aparecen todas las sucursales |
 | `tendencia_ventas` | `desde`, `hasta`, `sucursal_id=None` | `[{fecha, ventas, ingresos}]`, en orden de fecha. Solo aparecen los días con ventas |
 | `calcular_kpis` | `desde`, `hasta`, `sucursal_id=None` | `{ventas_totales, ticket_promedio, nivel_agotamiento, margen_bruto, productos_baja_rotacion, clientes_recurrentes, pedidos_pendientes}` |
+| `registrar_ia_log` | `origen` (`"chatbot"`, `"agente_inventario"` o `"agente_comercial"`), `entrada` (texto o `None`), `funciones_usadas` (lista de nombres, texto o `None`), `respuesta` | El `id` del registro. La fecha y hora se asignan solas. `ValueError` si el origen no es válido o la respuesta está vacía |
+| `ultimo_ia_log` | `origen` | `{id, fecha, origen, entrada, funciones_usadas, respuesta}` del registro más reciente de ese origen, o `None` si no hay ninguno |
+| `listar_ia_log` | `origen=None`, `limite=50` | Lista de registros (mismos campos), del más reciente al más antiguo |
 
 `nivel_agotamiento` y `margen_bruto` se devuelven como porcentaje (por ejemplo, `2.2` significa 2,2 %). Las fórmulas están en `docs/kpis.md`.
+
+## Registro de la IA (`ia_log`)
+
+Todo lo que responden el chatbot y los agentes debe guardarse con `registrar_ia_log`, y el agente comercial lee lo último que dijo el de inventario con `ultimo_ia_log("agente_inventario")`. `funciones_usadas` se guarda como texto separado por comas (por ejemplo, `"calcular_kpis, ventas_por_producto"`).
 
 ## Para tener en cuenta al conectar
 
