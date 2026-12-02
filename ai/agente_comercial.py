@@ -1,15 +1,16 @@
-from datetime import date, timedelta
-from services.ventas import ventas_por_producto, ventas_por_sucursal
-from services.kpis import calcular_kpis
+from datetime import date
+from services import ventas_por_producto, ventas_por_sucursal, calcular_kpis
 from ai.llm import generar
 from ai.logs import registrar_log, ultima_recomendacion_inventario
+
+FECHA_INICIO_DEMO = "2026-09-02"
+FECHA_FIN_DEMO = "2026-11-30"
 
 
 def ejecutar_agente_comercial(desde: str | None = None, hasta: str | None = None) -> dict:
     """Analiza ventas y KPI, lee la alerta del agente de inventario y propone acciones comerciales."""
-    hoy = date.today()
-    hasta = hasta or hoy.isoformat()
-    desde = desde or (hoy - timedelta(days=90)).isoformat()
+    desde = desde or FECHA_INICIO_DEMO
+    hasta = hasta or max(date.today().isoformat(), FECHA_FIN_DEMO)
 
     v_prod = ventas_por_producto(desde, hasta)
     v_suc = ventas_por_sucursal(desde, hasta)
