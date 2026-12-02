@@ -1,7 +1,12 @@
 # Historial de prompts: Persona C (chatbot y agentes de IA)
 
-Anota cada prompt importante apenas lo uses. Herramienta de IA utilizada: (completar).
+# Historial de prompts — Persona C (Chatbot, agentes de IA y trazabilidad)
 
 | Fecha | Herramienta | Prompt | Resultado (aceptado, ajustado o rechazado) | Qué se corrigió |
-| --- | --- | --- | --- | --- |
-|  |  |  |  |  |
+| :--- | :--- | :--- | :--- | :--- |
+| 2026-12-01 | Gemini | Planificar las tareas, archivos, pruebas y entregables de la Persona C a partir del enunciado del trabajo final, el plan de 3 personas y el resumen temporal. | Aceptado | Se tomó tal cual la hoja de ruta y el alcance de archivos (`ai/`, `pages/4_Chatbot.py`, `pages/5_Agentes.py`, `tests/test_ai.py` y `prompts/C.md`). |
+| 2026-12-01 | Gemini | Generar la implementación de `ai/llm.py`, `ai/logs.py`, `ai/tools.py`, `ai/chatbot.py`, `ai/agente_inventario.py`, `ai/agente_comercial.py` y las páginas 4 y 5 usando la API de Gemini (`google-genai`) con modo de respaldo sin API. | Ajustado | El primer borrador asumía sub-módulos en `services/` y acceso directo a SQLite en `logs.py`; luego se adaptó al contrato real publicado por la Persona A. |
+| 2026-12-01 | Gemini | Evaluar si conviene usar n8n (como en el Laboratorio 3) o implementar el chatbot y los agentes directamente en Python con llamadas a funciones sobre Gemini. | Aceptado | Se descartó n8n para evitar problemas de acceso desde n8n Cloud a la base SQLite local y asegurar reproducibilidad y respaldo sin API. |
+| 2026-12-02 | Gemini | Diagnosticar bloqueo de la prueba de API y error `503 UNAVAILABLE` con `gemini-3.5-flash`, y ajustar `ai/llm.py`. | Ajustado | Se cambió el modelo por defecto a `gemini-3.5-flash-lite`, se agregó un `timeout` de 15 segundos en `genai.Client` para caer rápido al modo respaldo y se protegió el valor vacío de `LLM_MODEL`. |
+| 2026-12-02 | Gemini | Adaptar los módulos de `ai/` al contrato definitivo `docs/contrato_services.md` de la Persona A (servicios reales y registro de `ia_log`). | Ajustado | Se cambiaron los imports a `from services import ...`, se conectó `ai/logs.py` a `registrar_ia_log`, `ultimo_ia_log` y `listar_ia_log` (sin tocar SQLite), se fijó `desde = "2026-09-02"` y `hasta = max(hoy, "2026-11-30")` para coincidir con el dashboard, y se corrigieron las claves `ventas` y `fecha_creacion` en el respaldo del chatbot. |
+| 2026-12-02 | Gemini | Resolver bloqueo de Control de aplicaciones de Windows al ejecutar `streamlit.exe` y validar flujo de pruebas y subida en Git (rama `ia`). | Aceptado | Se pasó a ejecutar con `python -m streamlit run app.py` y `python -m pytest`, y se verificó que `.env` y `aurora.db` quedaran fuera del commit. |
