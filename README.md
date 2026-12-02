@@ -20,7 +20,7 @@ El sistema permite gestionar productos, inventario, ventas y pedidos a proveedor
 ## Instalación
 
 ```bash
-git clone <URL-DEL-REPOSITORIO>
+git clone https://github.com/c4rlosaucu/supermercado-aurora
 cd supermercado-aurora
 
 python -m venv .venv
