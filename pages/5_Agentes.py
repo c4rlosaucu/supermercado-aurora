@@ -12,17 +12,17 @@ col1, col2 = st.columns(2)
 
 with col1:
     st.subheader("Agente 1: Analista de Inventario")
-    if st.button("Ejecutar Agente de Inventario", use_container_width=True):
+    if st.button("Ejecutar Agente de Inventario", width="stretch"):
         with st.spinner("Analizando inventario..."):
             res_inv = ejecutar_agente_inventario()
         st.warning("Respuesta generada por IA — Requiere validación humana")
         st.markdown(res_inv["analisis"])
         if res_inv["datos"]:
-            st.dataframe(pd.DataFrame(res_inv["datos"]), use_container_width=True)
+            st.dataframe(pd.DataFrame(res_inv["datos"]), width="stretch")
 
 with col2:
     st.subheader("Agente 2: Analista Comercial")
-    if st.button("Ejecutar Agente Comercial", use_container_width=True):
+    if st.button("Ejecutar Agente Comercial", width="stretch"):
         with st.spinner("Analizando ventas y alertas de inventario..."):
             res_com = ejecutar_agente_comercial()
         st.warning("Respuesta generada por IA — Requiere validación humana")
@@ -36,6 +36,6 @@ st.divider()
 st.subheader("Registro de trazabilidad (ia_log)")
 logs = listar_logs(limite=30)
 if logs:
-    st.dataframe(pd.DataFrame(logs), use_container_width=True)
+    st.dataframe(pd.DataFrame(logs), width="stretch")
 else:
     st.caption("Aún no hay interacciones registradas.")
