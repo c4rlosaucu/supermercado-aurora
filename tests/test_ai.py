@@ -1,5 +1,10 @@
+import pytest
+
 from ai import llm, chatbot, agente_inventario, agente_comercial
 from ai.logs import ultima_recomendacion_inventario
+
+# Cada prueba usa una base temporal sembrada (fixture `base`), no la aurora.db real.
+pytestmark = pytest.mark.usefixtures("base")
 
 
 def test_llm_sin_api_key_devuelve_none(monkeypatch):
