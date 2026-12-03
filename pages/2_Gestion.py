@@ -62,7 +62,6 @@ with tab_productos:
         st.dataframe(
             tabla,
             hide_index=True,
-            use_container_width=True,
             column_config={"Precio": PRECIO, "Costo": PRECIO},
         )
         st.caption(f"{len(visibles)} producto(s)")
@@ -165,7 +164,6 @@ with tab_proveedores:
             for p in proveedores
         ]),
         hide_index=True,
-        use_container_width=True,
     )
 
 # ----------------------------------------------------------------- Clientes
@@ -176,7 +174,6 @@ with tab_clientes:
         st.dataframe(
             pd.DataFrame([{"Cliente": c["nombre"], "Correo": c["email"]} for c in clientes]),
             hide_index=True,
-            use_container_width=True,
         )
         st.caption(f"{len(clientes)} cliente(s)")
     else:
