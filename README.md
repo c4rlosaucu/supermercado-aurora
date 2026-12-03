@@ -41,7 +41,7 @@ cp .env.example .env
 | Variable | Para qué sirve |
 | --- | --- |
 | `LLM_API_KEY` | Clave de la API del modelo de lenguaje. Si queda vacía, el chatbot y los agentes funcionan en modo sin API. |
-| `LLM_MODEL` | Nombre del modelo a usar. |
+| `LLM_MODEL` | Nombre del modelo a usar. Si queda vacío, se usa `gemini-3.5-flash-lite`. |
 | `DB_PATH` | Ruta del archivo de la base de datos SQLite. |
 
 ## Base de datos
@@ -58,12 +58,24 @@ python db/seed.py
 streamlit run app.py
 ```
 
+Si Windows bloquea `streamlit.exe` (por ejemplo, con el Control de aplicaciones), usa esta alternativa, que ejecuta Streamlit con Python:
+
+```bash
+python -m streamlit run app.py
+```
+
 Se abre en el navegador, normalmente en `http://localhost:8501`.
 
 ## Ejecutar las pruebas
 
 ```bash
 pytest
+```
+
+Alternativa, si el comando `pytest` está bloqueado o no se encuentra:
+
+```bash
+python -m pytest
 ```
 
 ## Estructura del proyecto

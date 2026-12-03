@@ -45,7 +45,7 @@ def test_clientes_recurrentes_contra_sql(base, sql):
 
 def test_baja_rotacion_incluye_los_productos_disenados(base, sql):
     """Kumis y Suavizante están diseñados con baja rotación; deben contarse."""
-    umbral = 5 * 91 / 30
+    umbral = 5 * 90 / 30
     esperado = sql.uno(
         "SELECT COUNT(*) FROM producto p WHERE p.activo = 1 AND (SELECT COALESCE(SUM(d.cantidad), 0)"
         " FROM venta_detalle d WHERE d.producto_id = p.id) < ?", (umbral,)
