@@ -1,7 +1,28 @@
 # Historial de prompts: Persona A (datos, lógica de negocio y pruebas)
 
-Anota cada prompt importante apenas lo uses. Herramienta de IA utilizada: (completar).
+Herramienta de IA utilizada: asistente conversacional de IA, usado en una sola conversación de trabajo. El detalle de la herramienta está en la sección 14 del informe.
+
+Cada fila resume lo que se pidió, no es una copia literal del mensaje. El orden y las fechas coinciden con el historial de commits y pull requests del repositorio. En la columna de resultado se indica qué se hizo para comprobar lo que entregó la IA antes de aceptarlo.
 
 | Fecha | Herramienta | Prompt | Resultado (aceptado, ajustado o rechazado) | Qué se corrigió |
 | --- | --- | --- | --- | --- |
-|  |  |  |  |  |
+| 2026-12-01 | Asistente de IA | Analizar el enunciado del trabajo final, proponer el proyecto (ERP de una cadena de supermercados) y repartir el trabajo entre tres personas, con un contrato de funciones de servicio, tareas y fechas por persona. | Ajustado | Se corrigieron errores de redacción del plan. Se dejó como regla que la capa de servicios es el único acceso a la base de datos, para que la interfaz y la IA nunca consulten SQLite directamente. |
+| 2026-12-01 | Asistente de IA | Guiar la creación del repositorio en GitHub y la subida de la estructura inicial desde la línea de comandos. | Ajustado | El primer push dejó los archivos dentro de una carpeta anidada. Se corrigió moviéndolos a la raíz con git mv. |
+| 2026-12-01 | Asistente de IA | Diseñar el esquema SQLite de diez tablas, los datos de prueba con semilla fija y servicios de ejemplo, entregados como archivo de parche. | Aceptado tras verificar | Se revisó el parche con git apply --stat, se creó la base con el script de semilla (3 sucursales, 30 productos, 300 ventas) y se ejecutaron las 7 primeras pruebas, todas aprobadas. |
+| 2026-12-01 | Asistente de IA | Implementar los 17 servicios reales (productos, inventario, ventas, compras y KPI) con validaciones y mensajes en español, y sus pruebas. | Aceptado tras verificar | Se ejecutaron 82 pruebas aprobadas. Se comprobó que una venta es atómica (el stock no queda negativo si falla) y que un pedido no se puede recibir dos veces. SonarCloud marcó la regla S3649 sobre la lectura del esquema con executescript. Se revisó y se consideró un falso positivo, porque el SQL sale del archivo db/schema.sql del propio repositorio y no de datos que escriba el usuario. |
+| 2026-12-01 | Asistente de IA | Agregar el servicio de registro de la IA (ia_log), que el chatbot y los agentes usan para guardar y leer sus respuestas. | Aceptado tras verificar | Se agregaron registrar_ia_log, ultimo_ia_log y listar_ia_log, con 9 pruebas nuevas. El total pasó a 91 pruebas aprobadas. |
+| 2026-12-01 | Asistente de IA | Construir la página Gestión de datos en Streamlit (productos, proveedores y clientes) con pruebas que ejecutan la página. | Ajustado | El total pasó a 98 pruebas aprobadas. Se quitó el parámetro use_container_width porque está obsoleto en la versión de Streamlit instalada. |
+| 2026-12-02 | Asistente de IA | Revisar en GitHub los cambios de los otros dos integrantes y decidir si el trabajo propio debía modificarse antes de subirlo. | Ajustado | Se encontraron tres problemas de integración. La prueba tests/test_ai.py usaba la base real aurora.db y fallaba en un clon limpio, así que se cambió para usar una base temporal. La librería google-genai no estaba en requirements.txt. El modelo por defecto de .env.example debía coincidir con el del código. Se comprobó todo en un clon limpio con un entorno virtual nuevo. |
+| 2026-12-02 | Asistente de IA | Escribir el script scripts/validar_kpis.py, que calcula cada KPI con la función de la aplicación y con una consulta SQL directa, y compara los dos valores. | Aceptado tras verificar | Los siete KPI coinciden. El resultado se usa como evidencia en la sección 13.2 del informe. |
+| 2026-12-02 | Asistente de IA | Revisar que la documentación de los KPI coincidiera con el código. | Ajustado | docs/kpis.md y una prueba decían 91 días y 15,2 unidades de umbral. El periodo de demostración (2 de septiembre al 30 de noviembre) tiene 90 días, así que el umbral es 15 unidades. Los resultados no cambiaron porque el código ya usaba los días reales. |
+| 2026-12-02 | Asistente de IA | Redactar la descripción de cada pull request con un resumen de los cambios y cómo se probaron. | Aceptado | Se adaptó el texto a lo que realmente contenía cada pull request antes de publicarlo. |
+| 2026-12-02 | Asistente de IA | Armar el informe en Word con el formato de un documento de referencia, la estructura de 18 secciones del enunciado y las capturas de pantalla. | Ajustado | Se omitió una captura del arranque de la aplicación porque mostraba una dirección IP de la red local. Las capturas de ejecución de pruebas pasaron al Anexo A. Las partes de los otros integrantes quedaron como marcadores para que las escriban ellos. |
+| 2026-12-02 | Asistente de IA | Generar el diagrama entidad-relación a partir de db/schema.sql. | Rechazado y rehecho | El diagrama automático mostraba tablas aparentemente sin relación y líneas ambiguas. Se exportó el esquema a SQL para importarlo en DrawDB y el diagrama final se ordenó a mano allí. La tabla ia_log queda sin relaciones por diseño, porque solo es un registro. |
+
+## Cómo se revisó lo que generó la IA
+
+- Cada parche se comprobó con git apply --check antes de entregarse. El autor lo aplicó en una rama propia y ejecutó las pruebas en su equipo.
+- Los cambios entraron al repositorio mediante pull request, no directamente a la rama principal.
+- Las reglas de negocio importantes tienen pruebas que fallan si se rompen, por ejemplo el stock negativo o la recepción doble de un pedido.
+- Los valores de los KPI se contrastaron con consultas SQL independientes (scripts/validar_kpis.py).
+- Los datos son ficticios y el repositorio no contiene claves ni credenciales.
